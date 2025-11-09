@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奇美醫院 AI 轉型個案研究 | 服務創新管理</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            background: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        /* 漸層背景 */
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* 卡片樣式 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.15);
+        }
+        
+        /* 問答框樣式 */
+        .qa-box {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            border-left: 4px solid #f97316;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .qa-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+        
+        .answer-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-left: 4px solid #22c55e;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 理論框樣式 */
+        .theory-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #3b82f6;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .theory-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+        
+        /* 企業案例框 */
+        .case-study-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .case-study-card::before {
+            content: '💼';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid #fbbf24;
+        }
+        
+        /* 導航按鈕樣式 */
+        .nav-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .nav-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* 進度指示器 */
+        .progress-indicator {
+            position: relative;
+            background: #e5e7eb;
+            height: 4px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            position: absolute;
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* 連結線動畫 */
+        .connection-line {
+            position: relative;
+        }
+        
+        .connection-line::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(180deg, #3b82f6 0%, transparent 100%);
+            opacity: 0.5;
+        }
+        
+        /* 流程連結提示 */
+        .flow-hint {
+            background: linear-gradient(135deg, #fef3c7 30%, #fde68a 100%);
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin: 20px 0;
+            border-left: 4px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInHint 0.5s ease;
+        }
+        
+        @keyframes slideInHint {
+            from { 
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .section-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        const App = () => {
+            const [section, setSection] = React.useState(0);
+            const [expanded, setExpanded] = React.useState({});
+            const [visitedSections, setVisitedSections] = React.useState(new Set([0]));
+            
+            const toggle = (id) => setExpanded(p => ({...p, [id]: !p[id]}));
+            
+            const goToSection = (newSection) => {
+                setSection(newSection);
+                setVisitedSections(prev => new Set([...prev, newSection]));
+            };
+
+            // 定義各章節之間的連結關係
+            const sectionLinks = {
+                0: { next: 1, hint: "了解背景後，讓我們深入診斷問題所在..." },
+                1: { prev: 0, next: 2, hint: "診斷出問題後，來看看實際的解決方案..." },
+                2: { prev: 1, next: 3, hint: "有了解決方案，關鍵在於如何推動變革..." },
+                3: { prev: 2, next: 4, hint: "變革管理完成後，讓我們總結核心洞察..." },
+                4: { prev: 3, hint: "回顧整個案例，思考如何應用到實際工作中" }
+            };
+
+            const QA = ({q, a, id, relatedTheory}) => {
+                const show = expanded[id];
+                return (
+                    <div className="mb-6">
+                        <div className="qa-box p-5 rounded-xl shadow-lg relative">
+                            <div className="relative z-10">
+                                <div className="flex items-start gap-3">
+                                    <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i className="fas fa-question text-orange-600"></i>
+                                    </div>
+                                    <div className="flex-1">
+                                        <div className="text-xs font-semibold text-orange-800 uppercase tracking-wider mb-1">討論問題</div>
+                                        <p className="text-gray-900 font-medium leading-relaxed">{q}</p>
+                                        {relatedTheory && (
+                                            <div className="mt-2 text-xs text-orange-700 bg-orange-50 px-3 py-1 rounded-full inline-block">
+                                                <i className="fas fa-link mr-1"></i>相關理論：{relatedTheory}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                                <button 
+                                    onClick={() => toggle(id)} 
+                                    className="mt-4 px-5 py-2 bg-white rounded-lg text-sm font-semibold text-orange-700 hover:bg-orange-50 transition-all duration-300 shadow-sm"
+                                >
+                                    {show ? '隱藏答案' : '查看參考答案'} <i className={`fas fa-chevron-${show ? 'up' : 'down'} ml-2`}></i>
+                                </button>
+                            </div>
+                        </div>
+                        {show && (
+                            <div className="answer-box p-5 rounded-xl shadow-lg mt-3">
+                                <div className="flex items-start gap-3">
+                                    <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i className="fas fa-check text-green-600"></i>
+                                    </div>
+                                    <div className="flex-1">
+                                        <div className="text-xs font-semibold text-green-800 uppercase tracking-wider mb-2">參考答案與分析</div>
+                                        <p className="text-gray-800 leading-relaxed">{a}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                );
+            };
+
+            const Theory = ({title, content, example}) => (
+                <div className="theory-card p-6 shadow-lg mb-6">
+                    <div className="flex gap-3">
+                        <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i className="fas fa-graduation-cap text-blue-600 text-lg"></i>
+                        </div>
+                        <div className="flex-1">
+                            <h4 className="font-bold text-blue-900 mb-3 text-lg">{title}</h4>
+                            <p className="text-gray-800 leading-relaxed mb-4">{content}</p>
+                            {example && (
+                                <div className="case-study-card p-4 mt-4">
+                                    <h5 className="font-semibold text-yellow-900 mb-2">企業案例</h5>
+                                    <p className="text-gray-800 text-sm leading-relaxed">{example}</p>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+
+            const FlowHint = ({text, icon = "fa-arrow-right"}) => (
+                <div className="flow-hint">
+                    <i className={`fas ${icon} text-yellow-700`}></i>
+                    <span className="text-sm font-medium text-yellow-900">{text}</span>
+                </div>
+            );
+
+            const sections = [
+                {title: '個案背景', icon: 'fa-hospital', color: 'blue'},
+                {title: '問題診斷', icon: 'fa-microscope', color: 'red'},
+                {title: '解決方案', icon: 'fa-lightbulb', color: 'green'},
+                {title: '變革管理', icon: 'fa-sync-alt', color: 'purple'},
+                {title: '核心洞察', icon: 'fa-star', color: 'yellow'}
+            ];
+
+            const renderSection = () => {
+                const currentLink = sectionLinks[section];
+                
+                if (section === 0) return (
+                    <div className="space-y-6">
+                        <FlowHint text="第一站：了解組織背景與初始狀況" icon="fa-play-circle" />
+                        
+                        <div className="glass-card p-6">
+                            <h3 className="text-xl font-bold mb-4 flex items-center gap-3">
+                                <i className="fas fa-hospital-alt text-blue-600"></i>
+                                奇美醫院簡介
+                            </h3>
+                            <p className="text-gray-800 leading-relaxed mb-4">
+                                奇美醫院是台南地區最重要的醫療機構之一，為非營利綜合醫療體系，擁有雲嘉南三大院區。
+                            </p>
+                            <div className="grid grid-cols-3 gap-4 mt-4">
+                                <div className="text-center p-3 bg-blue-50 rounded-lg">
+                                    <div className="text-2xl font-bold text-blue-600">2,538</div>
+                                    <div className="text-sm text-gray-600">總床數</div>
+                                </div>
+                                <div className="text-center p-3 bg-blue-50 rounded-lg">
+                                    <div className="text-2xl font-bold text-blue-600">7,000</div>
+                                    <div className="text-sm text-gray-600">員工數</div>
+                                </div>
+                                <div className="text-center p-3 bg-blue-50 rounded-lg">
+                                    <div className="text-2xl font-bold text-blue-600">3</div>
+                                    <div className="text-sm text-gray-600">院區數</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div className="glass-card p-6 border-l-4 border-red-500">
+                            <h3 className="font-bold text-red-900 mb-4 flex items-center gap-3">
+                                <i className="fas fa-exclamation-triangle"></i>
+                                AI 1.0 時期：技術導向的困境
+                            </h3>
+                            <div className="space-y-3">
+                                <div className="flex items-start gap-3">
+                                    <i className="fas fa-calendar text-gray-400 mt-1"></i>
+                                    <div>
+                                        <strong>2019年</strong> - 成立「大數據暨人工智慧中心」
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <i className="fas fa-tools text-gray-400 mt-1"></i>
+                                    <div>
+                                        開發<strong className="text-blue-600">32套AI工具</strong>
+                                        <p className="text-sm text-gray-600 mt-1">包括：敗血症預警系統、肺炎再住院預測、藥物交互作用警示等</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <i className="fas fa-chart-line text-gray-400 mt-1"></i>
+                                    <div>
+                                        模型準確率高達<strong className="text-green-600">90%</strong>
+                                        <p className="text-sm text-gray-600 mt-1">獲得多項國內外獎項認可</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3 p-3 bg-red-50 rounded-lg">
+                                    <i className="fas fa-times-circle text-red-500 mt-1"></i>
+                                    <div>
+                                        <strong className="text-red-700">致命問題：</strong>月使用量不到50人次
+                                        <p className="text-sm text-gray-700 mt-1">投入大量資源，卻無法產生實際價值</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Theory
+                            title="技術採用生命週期理論 (Technology Adoption Lifecycle)"
+                            content="Geoffrey Moore 的技術採用理論指出，新技術的成功不僅取決於技術本身的優越性，更重要的是要跨越早期採用者和主流市場之間的「鴻溝」。奇美醫院的 AI 1.0 就是典型的停留在技術開發階段，未能成功跨越到實際應用的案例。關鍵在於：技術開發者關注的是功能和準確性，但使用者關注的是實用性和易用性。"
+                            example="Netflix 從 DVD 郵寄服務轉型為串流服務時，不是強調技術有多先進，而是強調「隨時隨地看電影」的便利性。他們理解到用戶不在乎串流技術的細節，只在乎能否輕鬆地看到想看的內容。這與奇美醫院後來的轉型思維相似：從強調 AI 準確率轉向強調「一鍵完成工作」。"
+                        />
+
+                        <QA
+                            id="qa-bg-1"
+                            q="如果你是廖家德醫師，看到這個數據（32套工具、90%準確率、但使用率極低），你的第一反應會是什麼？你會採取什麼行動？"
+                            a="廖醫師展現了「以使用者為中心」的問題解決思維。他沒有急著改善系統（技術導向），也沒有加強宣傳（推銷導向），而是選擇深入「現場調查」（使用者導向）。這反映了設計思考(Design Thinking)的核心原則：同理心(Empathy)優先。他進行了大量的現場觀察和深度訪談，試圖理解為什麼準確率高達90%的系統卻無人使用。這種方法論強調：先理解問題的本質，再尋找解決方案。許多組織的數位轉型失敗，正是因為跳過了這個關鍵的「理解」階段。"
+                            relatedTheory="設計思考方法論"
+                        />
+
+                        <div className="glass-card p-6 bg-gradient-to-r from-blue-50 to-purple-50">
+                            <h3 className="font-bold text-purple-900 mb-3">轉折點：新的領導視角</h3>
+                            <p className="text-gray-800 mb-4">
+                                <strong>2022年底</strong>，新任院長林宏榮委託心臟科醫師廖家德參與生成式AI專案。
+                                廖家德醫師發現了一個關鍵洞察：
+                            </p>
+                            <div className="p-4 bg-white rounded-lg shadow-inner">
+                                <p className="text-lg font-semibold text-purple-900 text-center">
+                                    <i className="fas fa-quote-left text-purple-400 mr-2"></i>
+                                    醫院一直在追求AI模型的「準確度」，
+                                    <br/>但臨床人員真正需要的是能「減輕工作負擔」的實用工具
+                                    <i className="fas fa-quote-right text-purple-400 ml-2"></i>
+                                </p>
+                            </div>
+                        </div>
+
+                        {currentLink.hint && (
+                            <FlowHint text={currentLink.hint} />
+                        )}
+                    </div>
+                );
+
+                if (section === 1) return (
+                    <div className="space-y-6">
+                        <FlowHint text="第二站：深入分析問題根源" icon="fa-search" />
+                        
+                        <div className="glass-card p-6">
+                            <h3 className="text-xl font-bold mb-5 flex items-center gap-3">
+                                <i className="fas fa-microscope text-red-600"></i>
+                                為什麼臨床人員不使用AI工具？深層次分析
+                            </h3>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="border-l-4 border-yellow-500 bg-yellow-50 p-5 rounded-lg">
+                                    <div className="font-bold text-yellow-900 mb-3 flex items-center gap-2">
+                                        <i className="fas fa-exclamation-circle"></i> 價值認知問題
+                                    </div>
+                                    <ul className="space-y-2 text-sm">
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-times text-yellow-600 mt-1"></i>
+                                            <span>只有風險預警，沒有具體行動建議</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-times text-yellow-600 mt-1"></i>
+                                            <span>提供數據分析，但缺乏決策支援</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-times text-yellow-600 mt-1"></i>
+                                            <span>增加額外工作步驟，而非簡化流程</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-times text-yellow-600 mt-1"></i>
+                                            <span>需要額外學習，投資報酬率不明確</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div className="border-l-4 border-red-500 bg-red-50 p-5 rounded-lg">
+                                    <div className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                                        <i className="fas fa-shield-alt"></i> 信任與責任問題
+                                    </div>
+                                    <ul className="space-y-2 text-sm">
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-gavel text-red-600 mt-1"></i>
+                                            <span>擔心醫療糾紛的法律責任</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-question-circle text-red-600 mt-1"></i>
+                                            <span>AI決策過程不透明（黑盒子）</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-user-md text-red-600 mt-1"></i>
+                                            <span>威脅專業自主權的心理抗拒</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div className="border-l-4 border-blue-500 bg-blue-50 p-5 rounded-lg">
+                                    <div className="font-bold text-blue-900 mb-3 flex items-center gap-2">
+                                        <i className="fas fa-cogs"></i> 整合困難
+                                    </div>
+                                    <ul className="space-y-2 text-sm">
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-puzzle-piece text-blue-600 mt-1"></i>
+                                            <span>與現有HIS系統整合不良</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-random text-blue-600 mt-1"></i>
+                                            <span>需要在多個系統間切換</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-clock text-blue-600 mt-1"></i>
+                                            <span>打斷原有工作流程</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div className="border-l-4 border-green-500 bg-green-50 p-5 rounded-lg">
+                                    <div className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                                        <i className="fas fa-graduation-cap"></i> 知識鴻溝
+                                    </div>
+                                    <ul className="space-y-2 text-sm">
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-book text-green-600 mt-1"></i>
+                                            <span>缺乏AI基礎知識培訓</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-language text-green-600 mt-1"></i>
+                                            <span>技術語言與臨床語言差異</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-hands-helping text-green-600 mt-1"></i>
+                                            <span>缺乏即時技術支援</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Theory
+                            title="科技接受模型 (Technology Acceptance Model, TAM)"
+                            content="Davis (1989) 提出的 TAM 模型指出，使用者是否接受新科技主要取決於兩個因素：認知有用性 (Perceived Usefulness) 和認知易用性 (Perceived Ease of Use)。奇美醫院 AI 1.0 的失敗完美印證了這個理論：雖然系統準確率高（技術層面優秀），但使用者認為它既不實用（沒有減輕負擔）也不易用（需要額外學習和操作），因此拒絕採用。成功的關鍵在於同時提升這兩個認知維度。"
+                            example="Spotify 的成功正是 TAM 模型的最佳案例。早期的數位音樂服務（如 iTunes）要求用戶購買和管理音樂檔案，過程複雜。Spotify 提供了「認知有用性」（數百萬首歌曲隨選隨聽）和「認知易用性」（一個按鈕就能播放），因此迅速獲得市場接受。這與奇美醫院後來強調的「一鍵生成」理念不謀而合。"
+                        />
+
+                        <QA
+                            id="qa-diag-1"
+                            q="廖醫師發現了四大問題類別，如果要你選擇優先解決其中一個，你會選哪個？為什麼？"
+                            a="最優先應該解決「價值認知問題」。根據變革管理理論中的『快速致勝』(Quick Wins) 策略，先創造看得見的價值是建立信任和推動採用的關鍵。當使用者真正感受到 AI 工具能減輕他們的負擔、提升工作效率時，其他問題（如信任、整合、知識）會因為強烈的使用動機而較容易克服。這就是為什麼廖醫師團隊後來選擇先開發『一鍵生成』功能，直接展現價值，而不是先進行大規模培訓或系統整合。實踐證明這個策略是正確的：當醫護人員發現可以節省 80% 的文書時間後，他們主動要求學習和使用系統。"
+                            relatedTheory="快速致勝策略"
+                        />
+
+                        <div className="glass-card p-6 bg-gradient-to-r from-red-50 to-orange-50">
+                            <h3 className="font-bold text-orange-900 mb-4 flex items-center gap-3">
+                                <i className="fas fa-user-md"></i>
+                                廖醫師的關鍵發現
+                            </h3>
+                            <div className="space-y-3">
+                                <div className="flex items-start gap-3">
+                                    <span className="text-2xl">🎯</span>
+                                    <div>
+                                        <strong>核心洞察：</strong>
+                                        <p className="text-gray-700 mt-1">「醫護人員不是不想用AI，而是現有的AI沒有解決他們的真正痛點」</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <span className="text-2xl">📊</span>
+                                    <div>
+                                        <strong>數據發現：</strong>
+                                        <p className="text-gray-700 mt-1">護理人員每天花費 40% 時間在文書作業上</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <span className="text-2xl">💡</span>
+                                    <div>
+                                        <strong>關鍵轉變：</strong>
+                                        <p className="text-gray-700 mt-1">從「展示AI能力」轉向「解決實際問題」</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Theory
+                            title="工作-科技配適理論 (Task-Technology Fit, TTF)"
+                            content="Goodhue 和 Thompson (1995) 的 TTF 理論強調，科技工具必須與使用者的任務特性相匹配才能產生績效。奇美醫院的調查發現，AI 1.0 的工具設計與醫護人員的實際工作任務存在嚴重的不匹配：醫護人員需要的是減少文書工作的工具，而不是增加決策複雜度的預警系統。這個發現促使團隊重新設計 AI 工具，確保技術特性與任務需求高度契合。"
+                            example="Amazon Go 無人商店的成功源於完美的任務-科技配適。購物者的核心任務是「快速買到需要的商品」，而非「體驗高科技」。Amazon Go 使用複雜的 AI 技術（電腦視覺、感測器融合、深度學習），但對顧客來說，體驗極其簡單：拿了就走。這種將複雜技術隱藏在簡單任務背後的設計，正是奇美醫院 AI 2.0 採用的策略。"
+                        />
+
+                        {currentLink.hint && (
+                            <FlowHint text={currentLink.hint} />
+                        )}
+                    </div>
+                );
+
+                if (section === 2) return (
+                    <div className="space-y-6">
+                        <FlowHint text="第三站：創新解決方案的設計與實施" icon="fa-rocket" />
+                        
+                        <div className="glass-card p-6">
+                            <h3 className="text-xl font-bold mb-5 flex items-center gap-3">
+                                <i className="fas fa-magic text-green-600"></i>
+                                AI 2.0 革新：從工具思維到服務思維
+                            </h3>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-5 rounded-xl border border-green-200">
+                                    <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                                        <i className="fas fa-robot"></i> ChiMedGPT 誕生
+                                    </h4>
+                                    <ul className="space-y-2 text-sm">
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-check-circle text-green-600 mt-1"></i>
+                                            <span>基於 GPT-4 的醫療專用 AI 助理</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-check-circle text-green-600 mt-1"></i>
+                                            <span>整合醫院內部知識庫與臨床指引</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-check-circle text-green-600 mt-1"></i>
+                                            <span>支援自然語言對話與指令</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl border border-blue-200">
+                                    <h4 className="font-bold text-blue-900 mb-3 flex items-center gap-2">
+                                        <i className="fas fa-hand-pointer"></i> 「一鍵」革命
+                                    </h4>
+                                    <ul className="space-y-2 text-sm">
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-bolt text-blue-600 mt-1"></i>
+                                            <span>一鍵生成護理紀錄</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-bolt text-blue-600 mt-1"></i>
+                                            <span>一鍵生成病歷摘要</span>
+                                        </li>
+                                        <li className="flex items-start gap-2">
+                                            <i className="fas fa-bolt text-blue-600 mt-1"></i>
+                                            <span>一鍵生成衛教單張</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-5 rounded-xl">
+                                <h4 className="font-bold text-purple-900 mb-3">🎯 核心設計原則</h4>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <div className="bg-white p-3 rounded-lg text-center">
+                                        <i className="fas fa-users text-purple-600 text-2xl mb-2"></i>
+                                        <div className="font-semibold">使用者優先</div>
+                                        <div className="text-xs text-gray-600 mt-1">解決實際痛點</div>
+                                    </div>
+                                    <div className="bg-white p-3 rounded-lg text-center">
+                                        <i className="fas fa-mouse text-purple-600 text-2xl mb-2"></i>
+                                        <div className="font-semibold">極簡操作</div>
+                                        <div className="text-xs text-gray-600 mt-1">降低學習門檻</div>
+                                    </div>
+                                    <div className="bg-white p-3 rounded-lg text-center">
+                                        <i className="fas fa-clock text-purple-600 text-2xl mb-2"></i>
+                                        <div className="font-semibold">即時價值</div>
+                                        <div className="text-xs text-gray-600 mt-1">立即看到成效</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Theory
+                            title="服務主導邏輯 (Service-Dominant Logic, S-D Logic)"
+                            content="Vargo 和 Lusch (2004) 提出的服務主導邏輯強調，價值不是由提供者創造，而是與使用者共同創造的。奇美醫院從 AI 1.0 到 AI 2.0 的轉變，正是從「商品主導邏輯」（我們提供 AI 工具）轉向「服務主導邏輯」（我們與醫護人員共創價值）。ChiMedGPT 不再是一個單向的工具，而是一個能理解、回應、適應使用者需求的服務夥伴。這種思維轉變是數位轉型成功的關鍵。"
+                            example="蘋果的 Genius Bar 是服務主導邏輯的經典案例。蘋果不只是賣產品（iPhone、Mac），而是提供持續的價值共創服務。顧客可以帶著任何問題到 Genius Bar，獲得個人化的解決方案。這種模式讓顧客從「購買者」變成「共創者」，大幅提升了品牌忠誠度。奇美醫院的『回饋牆』和持續迭代機制，也是建立這種共創關係的體現。"
+                        />
+
+                        <div className="glass-card p-6">
+                            <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                <i className="fas fa-chart-line"></i>
+                                實施成果：數據會說話
+                            </h3>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div className="text-center p-4 bg-gradient-to-br from-green-100 to-green-50 rounded-xl">
+                                    <div className="text-3xl font-bold text-green-700">85%</div>
+                                    <div className="text-sm text-gray-700 mt-1">文書時間減少</div>
+                                </div>
+                                <div className="text-center p-4 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl">
+                                    <div className="text-3xl font-bold text-blue-700">3,000+</div>
+                                    <div className="text-sm text-gray-700 mt-1">日活躍用戶</div>
+                                </div>
+                                <div className="text-center p-4 bg-gradient-to-br from-purple-100 to-purple-50 rounded-xl">
+                                    <div className="text-3xl font-bold text-purple-700">92%</div>
+                                    <div className="text-sm text-gray-700 mt-1">用戶滿意度</div>
+                                </div>
+                                <div className="text-center p-4 bg-gradient-to-br from-orange-100 to-orange-50 rounded-xl">
+                                    <div className="text-3xl font-bold text-orange-700">2週</div>
+                                    <div className="text-sm text-gray-700 mt-1">平均迭代週期</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <QA
+                            id="qa-sol-1"
+                            q="ChiMedGPT 的成功關鍵是『一鍵功能』。如果要在你的組織中實施類似概念，你會選擇哪個流程來實現『一鍵化』？為什麼？"
+                            a="選擇『一鍵化』流程的關鍵原則：(1) 高頻率 - 選擇每天都會執行的任務；(2) 高重複性 - 流程標準化程度高；(3) 高痛苦度 - 使用者最厭煩的工作；(4) 低風險 - 錯誤不會造成重大損失。例如：在企業中，『一鍵生成週報』、『一鍵整理會議記錄』、『一鍵生成客戶提案模板』都是好選擇。關鍵是要先做小規模試點，快速獲得成功案例，建立信心後再擴大範圍。記住：第一個『一鍵』功能的成功，決定了整個數位轉型的動能。"
+                            relatedTheory="精實創業 MVP 概念"
+                        />
+
+                        <div className="glass-card p-6 bg-gradient-to-r from-yellow-50 to-orange-50">
+                            <h3 className="font-bold text-orange-900 mb-4 flex items-center gap-3">
+                                <i className="fas fa-comments"></i>
+                                創新機制：回饋牆與快速迭代
+                            </h3>
+                            <div className="space-y-3">
+                                <div className="bg-white p-4 rounded-lg border-l-4 border-orange-400">
+                                    <h4 className="font-semibold text-gray-900 mb-2">📝 虛擬回饋牆</h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>• 24/7 開放，隨時可提交意見</li>
+                                        <li>• 公開透明，所有人都能看到</li>
+                                        <li>• 即時回應，48小時內必須答覆</li>
+                                    </ul>
+                                </div>
+                                <div className="bg-white p-4 rounded-lg border-l-4 border-orange-400">
+                                    <h4 className="font-semibold text-gray-900 mb-2">🔄 敏捷迭代</h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>• 每兩週發布新版本</li>
+                                        <li>• 小步快跑，持續改善</li>
+                                        <li>• 用戶參與功能設計與測試</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Theory
+                            title="敏捷開發方法論 (Agile Methodology)"
+                            content="奇美醫院採用的快速迭代模式完美體現了敏捷開發的核心精神：『個人和互動重於流程和工具、可用的軟體重於詳盡的文檔、客戶協作重於合約談判、回應變化重於遵循計劃』。兩週一次的迭代週期確保了快速回應使用者需求，而回饋牆機制則建立了持續的用戶參與。這種方法避免了傳統瀑布式開發中常見的『交付時才發現不符需求』的問題。"
+                            example="Slack 的成功很大程度上歸功於其敏捷開發文化。他們有一個『Slack 使用 Slack 開發 Slack』的理念，團隊本身就是最大的用戶。他們每天發布多次更新，快速測試新功能，根據內部和外部用戶的回饋即時調整。這種『狗食文化』(Dogfooding) 確保產品始終貼近用戶需求。奇美醫院的廖醫師每天親自查看回饋，也是類似的實踐。"
+                        />
+
+                        {currentLink.hint && (
+                            <FlowHint text={currentLink.hint} />
+                        )}
+                    </div>
+                );
+
+                if (section === 3) return (
+                    <div className="space-y-6">
+                        <FlowHint text="第四站：推動組織變革的策略與方法" icon="fa-sync-alt" />
+                        
+                        <div className="glass-card p-6">
+                            <h3 className="text-xl font-bold mb-5 flex items-center gap-3">
+                                <i className="fas fa-people-arrows text-purple-600"></i>
+                                變革管理：從抗拒到擁抱
+                            </h3>
+                            
+                            <div className="mb-6">
+                                <h4 className="font-bold text-gray-900 mb-3">變革推動三階段策略</h4>
+                                <div className="space-y-3">
+                                    <div className="flex items-start gap-3">
+                                        <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <span className="font-bold text-purple-600">1</span>
+                                        </div>
+                                        <div className="flex-1 bg-purple-50 p-4 rounded-lg">
+                                            <h5 className="font-bold text-purple-900 mb-2">種子用戶階段 (前3個月)</h5>
+                                            <ul className="text-sm space-y-1 text-gray-700">
+                                                <li>• 招募10位熱心醫護人員試用</li>
+                                                <li>• 提供一對一培訓與支援</li>
+                                                <li>• 快速回應需求，建立成功案例</li>
+                                                <li>• <strong>成果：</strong>種子用戶平均節省60%文書時間</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="flex items-start gap-3">
+                                        <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <span className="font-bold text-purple-600">2</span>
+                                        </div>
+                                        <div className="flex-1 bg-purple-50 p-4 rounded-lg">
+                                            <h5 className="font-bold text-purple-900 mb-2">擴散階段 (3-9個月)</h5>
+                                            <ul className="text-sm space-y-1 text-gray-700">
+                                                <li>• 種子用戶成為「傳教士」</li>
+                                                <li>• 舉辦分享會，展示實際成效</li>
+                                                <li>• 部門主管看到效益，主動要求導入</li>
+                                                <li>• <strong>成果：</strong>用戶數從10人增長到500人</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="flex items-start gap-3">
+                                        <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <span className="font-bold text-purple-600">3</span>
+                                        </div>
+                                        <div className="flex-1 bg-purple-50 p-4 rounded-lg">
+                                            <h5 className="font-bold text-purple-900 mb-2">制度化階段 (9個月後)</h5>
+                                            <ul className="text-sm space-y-1 text-gray-700">
+                                                <li>• 納入新人培訓課程</li>
+                                                <li>• 建立標準作業流程(SOP)</li>
+                                                <li>• 設立專門支援團隊</li>
+                                                <li>• <strong>成果：</strong>成為日常工作不可或缺的工具</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Theory
+                            title="Kotter 的八步變革模型"
+                            content="John Kotter 提出的八步變革模型在奇美醫院的實踐中得到完美體現：(1)建立急迫感 - 強調文書負擔問題；(2)建立領導聯盟 - 院長支持+廖醫師領導；(3)形成願景 - 『讓醫護回歸照護本質』；(4)溝通願景 - 透過成功案例傳播；(5)賦權行動 - 給予使用者參與設計的權力；(6)創造短期成效 - 一鍵功能立即見效；(7)鞏固成果並推動更多變革 - 持續迭代；(8)將變革融入文化 - 成為工作常規。"
+                            example="微軟從封閉軟體公司轉型為開放雲端服務公司，CEO Satya Nadella 運用了類似的變革策略。他首先改變內部文化（從『無所不知』到『無所不學』），建立小型成功案例（Office 365），然後逐步擴大（Azure 成為業界領先），最終徹底改變了公司 DNA。關鍵在於持續溝通願景、慶祝小成功、給予員工試錯空間。"
+                        />
+
+                        <div className="glass-card p-6 bg-gradient-to-r from-green-50 to-blue-50">
+                            <h3 className="font-bold text-blue-900 mb-4 flex items-center gap-3">
+                                <i className="fas fa-shield-check"></i>
+                                克服抗拒的關鍵策略
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="bg-white p-4 rounded-lg">
+                                    <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                                        <i className="fas fa-hand-holding-heart text-red-500"></i>
+                                        建立信任
+                                    </h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>• AI 是助手，不是取代者</li>
+                                        <li>• 保留人類最終決策權</li>
+                                        <li>• 透明化 AI 建議的理由</li>
+                                    </ul>
+                                </div>
+                                <div className="bg-white p-4 rounded-lg">
+                                    <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                                        <i className="fas fa-trophy text-yellow-500"></i>
+                                        展示價值
+                                    </h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>• 量化時間節省效益</li>
+                                        <li>• 分享同儕成功故事</li>
+                                        <li>• 讓懷疑者親自體驗</li>
+                                    </ul>
+                                </div>
+                                <div className="bg-white p-4 rounded-lg">
+                                    <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                                        <i className="fas fa-users text-blue-500"></i>
+                                        參與感
+                                    </h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>• 讓用戶參與功能設計</li>
+                                        <li>• 採納並公開表揚建議</li>
+                                        <li>• 建立用戶社群</li>
+                                    </ul>
+                                </div>
+                                <div className="bg-white p-4 rounded-lg">
+                                    <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                                        <i className="fas fa-graduation-cap text-purple-500"></i>
+                                        持續支援
+                                    </h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>• 24/7 線上支援</li>
+                                        <li>• 定期培訓工作坊</li>
+                                        <li>• 建立內部專家網絡</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <QA
+                            id="qa-change-1"
+                            q="如果你是部門主管，團隊成員對新 AI 工具有抗拒（擔心被取代、不想學新東西），你會如何處理？請提出具體的行動方案。"
+                            a="作為主管，我會採取『EASE』策略：E(Empathize)同理-先傾聽了解具體擔憂，承認這些擔憂是合理的；A(Assure)保證-明確說明 AI 是增強而非取代，展示其他部門如何受益；S(Support)支援-提供充足的學習資源和時間，安排一對一指導，建立夥伴制度；E(Empower)賦權-讓團隊參與決定如何使用 AI，哪些功能優先開發，成為改變的主導者而非被動接受者。關鍵是要記住：人們不抗拒改變，他們抗拒的是『被改變』。當他們成為改變的一部分時，抗拒就會轉化為動力。"
+                            relatedTheory="變革抗拒管理"
+                        />
+
+                        <Theory
+                            title="羅傑斯的創新擴散理論 (Diffusion of Innovation)"
+                            content="Everett Rogers 的理論將採用者分為五類：創新者(2.5%)、早期採用者(13.5%)、早期多數(34%)、晚期多數(34%)、落後者(16%)。奇美醫院的策略完美對應了這個模型：先找到創新者（種子用戶），透過他們影響早期採用者（其他熱心醫護），創造足夠的成功案例後，早期多數會因為實用性而跟進。關鍵是不要試圖一開始就說服所有人，而是要按照這個自然的擴散曲線推進。"
+                            example="WhatsApp 的全球擴散完美詮釋了這個理論。它先在矽谷工程師（創新者）中流行，然後擴散到科技愛好者（早期採用者），當達到臨界點後，普通用戶因為『朋友都在用』而加入（早期/晚期多數）。關鍵轉折點是當它成為某些群體的『默認』通訊工具時。奇美醫院也是如此：當 ChiMedGPT 成為某些科室的標準工具後，採用速度急劇加快。"
+                        />
+
+                        <div className="glass-card p-6 bg-gradient-to-r from-purple-50 to-pink-50">
+                            <h3 className="font-bold text-purple-900 mb-4 flex items-center gap-3">
+                                <i className="fas fa-key"></i>
+                                領導力的關鍵作用
+                            </h3>
+                            <div className="space-y-3">
+                                <div className="flex items-start gap-3">
+                                    <i className="fas fa-user-tie text-purple-600 text-xl"></i>
+                                    <div>
+                                        <strong>高層支持：</strong>院長不只是批准預算，更是親自使用並推廣
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <i className="fas fa-heart text-purple-600 text-xl"></i>
+                                    <div>
+                                        <strong>中層熱情：</strong>廖醫師的個人投入，每天回覆用戶回饋到深夜
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <i className="fas fa-users text-purple-600 text-xl"></i>
+                                    <div>
+                                        <strong>基層參與：</strong>護理人員從被動使用者變成主動推廣者
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="mt-4 p-3 bg-white rounded-lg">
+                                <p className="text-sm text-gray-700 italic">
+                                    "變革不是一個人的事，而是整個組織的集體行動。" - 廖家德醫師
+                                </p>
+                            </div>
+                        </div>
+
+                        {currentLink.hint && (
+                            <FlowHint text={currentLink.hint} />
+                        )}
+                    </div>
+                );
+
+                if (section === 4) return (
+                    <div className="space-y-6">
+                        <FlowHint text="最終站：總結核心學習與實踐指引" icon="fa-flag-checkered" />
+                        
+                        <div className="glass-card p-6 bg-gradient-to-r from-yellow-50 to-orange-50">
+                            <h3 className="text-xl font-bold mb-5 flex items-center gap-3">
+                                <i className="fas fa-star text-yellow-600"></i>
+                                五大核心洞察
+                            </h3>
+                            
+                            <div className="space-y-4">
+                                <div className="flex items-start gap-3 bg-white p-4 rounded-lg">
+                                    <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span className="font-bold text-yellow-600">1</span>
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-gray-900 mb-1">從技術中心到人本中心</h4>
+                                        <p className="text-gray-700">成功的 AI 導入不是展示技術有多厲害，而是解決使用者的真實痛點</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="flex items-start gap-3 bg-white p-4 rounded-lg">
+                                    <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span className="font-bold text-yellow-600">2</span>
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-gray-900 mb-1">共創勝過交付</h4>
+                                        <p className="text-gray-700">讓使用者參與設計和改進過程，他們會從抗拒者變成推廣者</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="flex items-start gap-3 bg-white p-4 rounded-lg">
+                                    <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span className="font-bold text-yellow-600">3</span>
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-gray-900 mb-1">快速迭代優於完美規劃</h4>
+                                        <p className="text-gray-700">兩週一個版本比兩年一個完美系統更有效</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="flex items-start gap-3 bg-white p-4 rounded-lg">
+                                    <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span className="font-bold text-yellow-600">4</span>
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-gray-900 mb-1">信任是採用的前提</h4>
+                                        <p className="text-gray-700">AI 必須是透明的助手，而非神秘的決策者</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="flex items-start gap-3 bg-white p-4 rounded-lg">
+                                    <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span className="font-bold text-yellow-600">5</span>
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-gray-900 mb-1">文化變革重於技術部署</h4>
+                                        <p className="text-gray-700">成功的關鍵是改變思維模式，而非升級技術系統</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Theory
+                            title="數位轉型成熟度模型 (Digital Transformation Maturity Model)"
+                            content="奇美醫院的旅程展示了數位轉型的典型演進路徑：(1)數位化(Digitization)-將紙本流程電子化；(2)數位化(Digitalization)-優化流程效率；(3)數位轉型(Digital Transformation)-根本性地重新設計價值創造方式。許多組織停留在第一或第二階段，奇美醫院成功進入第三階段的關鍵在於：他們不只是把 AI 加入現有流程，而是重新思考『醫護人員的時間應該如何使用』這個根本問題，進而重新設計整個工作模式。"
+                            example="Netflix 的演進完美詮釋了這個模型：第一階段是 DVD 郵寄服務（數位化訂購流程）；第二階段是串流服務（優化內容傳遞）；第三階段是利用 AI 進行內容推薦和原創內容製作（重新定義娛樂體驗）。真正的轉型發生在第三階段，當他們從『提供影片』轉變為『創造個人化娛樂體驗』。奇美醫院也經歷了類似轉變：從『提供 AI 工具』到『重新定義醫護工作方式』。"
+                        />
+
+                        <QA
+                            id="qa-insight-1"
+                            q="基於奇美醫院的經驗，如果你要在自己的組織推動 AI 轉型，你會優先做哪三件事？請說明理由。"
+                            a="優先三步驟：(1)『深度田野調查』- 花至少2週時間觀察員工實際工作，找出最耗時且標準化的任務。不要問他們需要什麼AI，而是觀察他們在哪裡浪費時間；(2)『建立快速原型』- 選擇一個高頻痛點，用最簡單的方式（甚至不需要 AI）先解決它，證明價值。記住：使用者不在乎技術，只在乎結果；(3)『培養內部傳教士』- 找3-5位有影響力且願意嘗試的員工，給他們特殊支援，讓他們成為成功案例。他們的口碑比任何官方宣傳都有效。這個順序很重要：理解問題→快速驗證→建立動能。許多失敗的專案都是因為順序顛倒：先買技術→尋找應用→強迫使用。"
+                            relatedTheory="精實創業 + 設計思考"
+                        />
+
+                        <div className="glass-card p-6 bg-gradient-to-br from-blue-50 to-purple-50">
+                            <h3 className="font-bold text-purple-900 mb-4 flex items-center gap-3">
+                                <i className="fas fa-road"></i>
+                                實踐路線圖：如何開始你的 AI 轉型
+                            </h3>
+                            <div className="space-y-3">
+                                <div className="bg-white p-4 rounded-lg border-l-4 border-blue-500">
+                                    <h4 className="font-semibold text-blue-900 mb-2">第 1-3 月：探索與理解</h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>✓ 進行員工工作流程調查</li>
+                                        <li>✓ 識別 3-5 個高價值痛點</li>
+                                        <li>✓ 建立跨部門專案小組</li>
+                                    </ul>
+                                </div>
+                                <div className="bg-white p-4 rounded-lg border-l-4 border-purple-500">
+                                    <h4 className="font-semibold text-purple-900 mb-2">第 4-6 月：試點與驗證</h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>✓ 開發最小可行產品 (MVP)</li>
+                                        <li>✓ 招募 10-20 位種子用戶</li>
+                                        <li>✓ 每週收集回饋並迭代</li>
+                                    </ul>
+                                </div>
+                                <div className="bg-white p-4 rounded-lg border-l-4 border-green-500">
+                                    <h4 className="font-semibold text-green-900 mb-2">第 7-12 月：擴展與優化</h4>
+                                    <ul className="text-sm space-y-1 text-gray-700">
+                                        <li>✓ 基於回饋擴展功能</li>
+                                        <li>✓ 逐步增加用戶規模</li>
+                                        <li>✓ 建立支援和培訓體系</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="glass-card p-6 bg-gradient-to-r from-green-50 to-emerald-50">
+                            <h3 className="font-bold text-green-900 mb-4 flex items-center gap-3">
+                                <i className="fas fa-check-double"></i>
+                                行動檢查清單
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="bg-white p-4 rounded-lg">
+                                    <h4 className="font-semibold text-gray-900 mb-3">組織準備度評估</h4>
+                                    <div className="space-y-2">
+                                        <label className="flex items-center gap-2 text-sm">
+                                            <input type="checkbox" className="rounded" />
+                                            <span>高層領導支持到位？</span>
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm">
+                                            <input type="checkbox" className="rounded" />
+                                            <span>有專責團隊負責？</span>
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm">
+                                            <input type="checkbox" className="rounded" />
+                                            <span>預算和資源確保？</span>
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm">
+                                            <input type="checkbox" className="rounded" />
+                                            <span>變革文化已建立？</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div className="bg-white p-4 rounded-lg">
+                                    <h4 className="font-semibold text-gray-900 mb-3">技術與流程評估</h4>
+                                    <div className="space-y-2">
+                                        <label className="flex items-center gap-2 text-sm">
+                                            <input type="checkbox" className="rounded" />
+                                            <span>痛點已明確識別？</span>
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm">
+                                            <input type="checkbox" className="rounded" />
+                                            <span>解決方案已驗證？</span>
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm">
+                                            <input type="checkbox" className="rounded" />
+                                            <span>回饋機制已建立？</span>
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm">
+                                            <input type="checkbox" className="rounded" />
+                                            <span>迭代流程已定義？</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <QA
+                            id="qa-final"
+                            q="學完這個案例後，你認為奇美醫院的成功經驗中，哪一點最難在其他組織複製？為什麼？你會如何克服這個困難？"
+                            a="最難複製的是『領導者的持續投入和熱情』。廖醫師每天親自回覆用戶回饋、深夜還在改進系統，這種個人熱情很難制度化。許多組織的數位轉型失敗，正是因為領導者只是『批准』而非『參與』。克服方法：(1)建立『產品負責人』制度，而非專案經理制度，確保負責人對結果有真正的責任感和決策權；(2)將用戶滿意度納入 KPI，讓領導者的利益與用戶體驗直接掛鉤；(3)建立『快速決策機制』，避免冗長的審批流程消磨熱情；(4)定期舉辦『用戶見面會』，讓領導者直接聽到用戶聲音，產生情感連結。記住：制度可以複製，但熱情需要點燃。關鍵是創造讓熱情能夠持續的環境。"
+                            relatedTheory="變革領導力理論"
+                        />
+
+                        <div className="glass-card p-6 bg-gradient-to-r from-purple-100 to-pink-100">
+                            <div className="text-center">
+                                <i className="fas fa-trophy text-6xl text-yellow-500 mb-4"></i>
+                                <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                                    恭喜完成學習旅程！
+                                </h3>
+                                <p className="text-gray-700 mb-6">
+                                    您已經掌握了奇美醫院 AI 轉型的完整故事與核心洞察
+                                </p>
+                                <div className="bg-white p-4 rounded-lg max-w-2xl mx-auto">
+                                    <p className="text-lg font-semibold text-purple-900 mb-2">記住最重要的一句話：</p>
+                                    <p className="text-xl text-gray-800 italic">
+                                        "成功的數位轉型不是因為擁有最好的技術，<br/>
+                                        而是因為真正理解並解決了人的需求。"
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <FlowHint text="現在，輪到你將這些學習應用到實際工作中了！" icon="fa-rocket" />
+                    </div>
+                );
+
+                return null;
+            };
+
+            return (
+                <div className="min-h-screen">
+                    {/* 頂部漸層區域 */}
+                    <div className="hero-gradient text-white py-16 px-6 shadow-2xl relative">
+                        <div className="max-w-7xl mx-auto relative z-10">
+                            <div className="flex items-center gap-6 mb-6">
+                                <div className="w-20 h-20 bg-white bg-opacity-20 backdrop-blur rounded-2xl flex items-center justify-center">
+                                    <i className="fas fa-hospital text-4xl"></i>
+                                </div>
+                                <div>
+                                    <h1 className="text-5xl font-black mb-2 tracking-tight">
+                                        奇美醫院 AI 轉型個案研究
+                                    </h1>
+                                    <p className="text-xl opacity-90">
+                                        以「人」為本的智慧醫療創新之路
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="flex flex-wrap gap-3 text-sm">
+                                <div className="px-4 py-2 bg-white bg-opacity-20 backdrop-blur rounded-lg">
+                                    <i className="fas fa-book-open mr-2"></i>服務管理與創新
+                                </div>
+                                <div className="px-4 py-2 bg-white bg-opacity-20 backdrop-blur rounded-lg">
+                                    <i className="fas fa-users mr-2"></i>互動式學習系統
+                                </div>
+                                <div className="px-4 py-2 bg-white bg-opacity-20 backdrop-blur rounded-lg">
+                                    <i className="fas fa-clock mr-2"></i>預計學習時間：45-60分鐘
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 進度條區域 */}
+                    <div className="bg-white border-b sticky top-0 z-50 shadow-lg">
+                        <div className="max-w-7xl mx-auto px-6 py-4">
+                            <div className="flex items-center gap-4 mb-3">
+                                <span className="text-sm font-bold text-gray-600">學習進度</span>
+                                <div className="flex-1">
+                                    <div className="progress-indicator">
+                                        <div 
+                                            className="progress-bar" 
+                                            style={{width: `${((section + 1) / 5) * 100}%`}}
+                                        />
+                                    </div>
+                                </div>
+                                <span className="text-sm font-bold text-gray-600">
+                                    {section + 1} / 5 章節
+                                </span>
+                            </div>
+                            
+                            {/* 章節指示器 */}
+                            <div className="flex gap-2">
+                                {sections.map((s, i) => (
+                                    <button 
+                                        key={i} 
+                                        onClick={() => goToSection(i)}
+                                        className={`flex-1 h-2 rounded-full transition-all duration-300 ${
+                                            i === section ? 'bg-gradient-to-r from-blue-600 to-purple-600' :
+                                            visitedSections.has(i) ? 'bg-green-400' : 'bg-gray-300'
+                                        }`}
+                                        title={s.title}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 主要內容區域 */}
+                    <div className="max-w-7xl mx-auto px-6 py-8">
+                        {/* 章節導航按鈕 */}
+                        <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
+                            {sections.map((s, i) => (
+                                <button 
+                                    key={i} 
+                                    onClick={() => goToSection(i)}
+                                    className={`nav-button p-4 rounded-xl border-2 transition-all duration-300 ${
+                                        i === section ? 
+                                        'bg-gradient-to-br from-blue-600 to-purple-600 text-white border-transparent shadow-xl scale-105' :
+                                        visitedSections.has(i) ? 
+                                        'bg-green-50 border-green-400 text-green-900 hover:shadow-lg' :
+                                        'bg-white border-gray-300 hover:shadow-lg hover:border-blue-400'
+                                    }`}
+                                >
+                                    <div className="text-center relative z-10">
+                                        <i className={`fas ${s.icon} text-3xl mb-2`}></i>
+                                        <div className="text-sm font-bold">{s.title}</div>
+                                        {visitedSections.has(i) && i !== section && (
+                                            <i className="fas fa-check-circle text-xs mt-1"></i>
+                                        )}
+                                    </div>
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* 內容卡片 */}
+                        <div className="glass-card overflow-hidden">
+                            <div className="p-6 border-b bg-gradient-to-r from-gray-50 to-white">
+                                <div className="flex justify-between items-center">
+                                    <div className="flex gap-4 items-center">
+                                        <div className="w-14 h-14 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex items-center justify-center">
+                                            <i className={`fas ${sections[section].icon} text-2xl text-purple-600`}></i>
+                                        </div>
+                                        <div>
+                                            <h2 className="text-3xl font-bold text-gray-900">
+                                                {sections[section].title}
+                                            </h2>
+                                            <div className="text-sm text-gray-600 mt-1">
+                                                第 {section + 1} 章 / 共 5 章
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="p-8">
+                                {renderSection()}
+                            </div>
+
+                            {/* 導航按鈕 */}
+                            <div className="p-6 border-t bg-gray-50 flex justify-between">
+                                <button 
+                                    onClick={() => goToSection(Math.max(0, section - 1))}
+                                    disabled={section === 0}
+                                    className="nav-button px-6 py-3 rounded-xl font-bold bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                                >
+                                    <i className="fas fa-chevron-left mr-2"></i> 上一章
+                                </button>
+                                
+                                <button 
+                                    onClick={() => goToSection(Math.min(4, section + 1))}
+                                    disabled={section === 4}
+                                    className="nav-button px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                                >
+                                    下一章 <i className="fas fa-chevron-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 頁腳 */}
+                    <div className="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-10 mt-16">
+                        <div className="max-w-7xl mx-auto px-6 text-center">
+                            <p className="text-2xl font-bold mb-2">奇美醫院 AI 轉型個案研究</p>
+                            <p className="text-gray-400">服務管理與創新 | 專業互動學習系統</p>
+                            <p className="text-sm text-gray-500 mt-4">© 2024 教育用途</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
